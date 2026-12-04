@@ -31,8 +31,5 @@
     {
       "path": "./apps/nestar-batch/tsconfig.app.json"
     },
-    {
-      "path": "./tsconfig.spec.json"
-    }
   ]
 }
