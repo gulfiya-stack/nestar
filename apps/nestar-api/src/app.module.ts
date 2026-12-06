@@ -7,6 +7,8 @@ import { ApolloDriver } from "@nestjs/apollo";
 import { AppResolver } from './app.resolver';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
+import { ProductResolver } from './product/product.resolver';
+import { ProductService } from './product/product.service';
 
 @Module({
   imports: [ConfigModule.forRoot(), GraphQLModule.forRoot({
@@ -16,6 +18,6 @@ import { DatabaseModule } from './database/database.module';
     autoSchemaFile: true,
   }), ComponentsModule, DatabaseModule],
   controllers: [AppController],
-  providers: [AppService, AppResolver],
+  providers: [AppService, AppResolver, ProductResolver, ProductService],
 })
 export class AppModule { }
