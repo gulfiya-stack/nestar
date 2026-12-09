@@ -24,7 +24,11 @@ export class AppResolver {
     public getName(): string {
         return "Gulfiya";
     }
+    @Query(() => String)
+    public sayHello(): string {
+        return "Welcome to GraphQL Server!";
 
+    }
     @Query(() => Int)
     public getScore(): number {
         return 95;
