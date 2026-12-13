@@ -14,6 +14,8 @@ export class MemberService {
     ) { }
 
     public async signup(input: MemberInput): Promise<Member> {
+
+
         input.memberPassword = await this.authService.hashPassword(input.memberPassword);
         try {
             const result = await this.memberModel.create(input);
@@ -43,21 +45,32 @@ export class MemberService {
             throw new InternalServerErrorException(Message.BLOCKED_USER);
         }
 
-
         // console.log("response: ", response); Member + Error
-        const isMatch = memberPassword === response.memberPassword;
+        const isMatch = await this.authService.comparePasswords(memberPassword, response.memberPassword);
+        console.log("isMatch:", isMatch);
+        console.log("Hash length:", response.memberPassword?.length);
         if (!isMatch) throw new InternalServerErrorException(Message.WRONG_PASSWORD);
 
         response.accessToken = await this.authService.createToken(response);
 
         return response;
     }
-
+    /** Authenticated */
     public async updateMember(): Promise<string> {
         return "UpdateMember executed";
     }
 
     public async getMember(): Promise<string> {
         return "GetMember executed";
+    }
+
+    /** AUTHORIZATION - ADMIN */
+
+    public async getAllMembersByAdmin(): Promise<string> {
+        return "getAllMembersByAdmin executed";
+    }
+
+    public async updateMemberByAdmin(): Promise<string> {
+        return "updateMemberByAdmin executed";
     }
 }
