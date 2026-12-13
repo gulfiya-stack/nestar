@@ -57,6 +57,7 @@ export class MemberService {
     }
     /** Authenticated */
     public async updateMember(): Promise<string> {
+
         return "UpdateMember executed";
     }
 
