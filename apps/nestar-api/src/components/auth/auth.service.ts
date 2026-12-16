@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import * as bcrypt from "bcryptjs";
-import { Member } from '../../libs/dto/member';
+import { Member } from '../../libs/dto/member/member';
 import { JwtService } from '@nestjs/jwt';
 import { shapeIntoMongoObjectId } from '../../libs/config';
 

@@ -1,7 +1,7 @@
 import { Field, InputType } from "@nestjs/graphql";
 import { IsNotEmpty, IsOptional, Length } from "class-validator";
 import { ObjectId } from "mongoose";
-import { MemberAuthType, MemberStatus, MemberType } from "../enums/member.enum";
+import { MemberAuthType, MemberStatus, MemberType } from "../../enums/member.enum";
 
 
 @InputType()

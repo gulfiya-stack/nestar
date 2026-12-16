@@ -1,15 +1,17 @@
-import { Query, Mutation, Resolver, Args } from '@nestjs/graphql';
+import { Query, Mutation, Resolver, Args, Context } from '@nestjs/graphql';
 import { MemberService } from './member.service';
-import { LoginInput, MemberInput } from '../../libs/dto/member.input';
+import { LoginInput, MemberInput } from '../../libs/dto/member/member.input';
 import { InternalServerErrorException, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
-import { Member } from '../../libs/dto/member';
+import { Member } from '../../libs/dto/member/member';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
 import { ObjectId } from 'mongoose';
 import { MemberType } from '../../libs/enums/member.enum';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { RolesGuard } from '../auth/guards/roles.guard';
-import { MemberUpdate } from '../../libs/dto/member.update';
+import { MemberUpdate } from '../../libs/dto/member/member.update';
+import { WithoutGuard } from '../auth/guards/without.guard';
+import { shapeIntoMongoObjectId } from '../../libs/config';
 
 @Resolver()
 export class MemberResolver {
@@ -71,10 +73,20 @@ export class MemberResolver {
         return `Hi ${authMember.memberNick}, you are ${authMember.memberType} (memberId: ${authMember._id})`;
     }
 
-    @Query(() => String)
-    public async getMember(): Promise<string> {
+    @UseGuards(WithoutGuard)
+    @Query(() => Member)
+
+    public async getMember(
+        @Args("memberId") input: string,
+        @AuthMember('_id') memberId: ObjectId,
+        @Context() context: any): Promise<Member> {
         console.log("Query: getMember");
-        return this.memberService.getMember();
+        // console.log("Request body:", context.req.body);
+        // console.log("Auth member:", context.req.body.authMember);
+        console.log("Input:", input);
+        console.log("Member ID:", memberId);
+        const targetId = shapeIntoMongoObjectId(input);
+        return this.memberService.getMember(memberId, targetId);
     }
 
     /** AUTHORIZATION - ADMIN */
