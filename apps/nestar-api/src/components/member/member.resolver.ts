@@ -1,7 +1,7 @@
 import { Query, Mutation, Resolver, Args, Context } from '@nestjs/graphql';
 import { MemberService } from './member.service';
 import { AgentsInquiry, LoginInput, MemberInput, MembersInquiry } from '../../libs/dto/member/member.input';
-import { InternalServerErrorException, UseGuards, UsePipes, ValidationPipe } from '@nestjs/common';
+import { InternalServerErrorException, UseGuards } from '@nestjs/common';
 import { Member, Members } from '../../libs/dto/member/member';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
@@ -80,14 +80,14 @@ export class MemberResolver {
     @Query(() => Member)
 
     public async getMember(
-        @Args("memberId") input: string,
+        @Args("targetId") input: string,
         @AuthMember('_id') memberId: ObjectId,
         @Context() context: any): Promise<Member> {
         console.log("Query: getMember");
         // console.log("Request body:", context.req.body);
         // console.log("Auth member:", context.req.body.authMember);
-        console.log("Input:", input);
-        console.log("Member ID:", memberId);
+        console.log("getMember Resolver Input(userId):", input);
+        console.log("getMember Resolver Member ID:", memberId);
         const targetId = shapeIntoMongoObjectId(input);
         return await this.memberService.getMember(memberId, targetId);
     }
@@ -99,6 +99,7 @@ export class MemberResolver {
         @Args('input') input: AgentsInquiry,
         @AuthMember('_id') memberId: ObjectId
     ): Promise<Members> {
+        console.log("memberId: ", typeof memberId);
         console.log('Query: getAgents');
         return await this.memberService.getAgents(memberId, input);
     }
