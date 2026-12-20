@@ -1,8 +1,9 @@
 import { Field, InputType, Int } from "@nestjs/graphql";
 import { IsIn, IsNotEmpty, IsOptional, Length, Min } from 'class-validator';
 import { MemberAuthType, MemberStatus, MemberType } from "../../enums/member.enum";
-import { availableAgentSorts, availableMemberSorts } from "../../config";
+import { availableAgentSorts, availableMemberSorts, availablePropertySorts } from "../../config";
 import { Direction } from "../../enums/common.enum";
+import { PropertyStatus } from "../../enums/property.enum";
 
 
 
@@ -117,3 +118,4 @@ export class MembersInquiry {
     @Field(() => MISearch)
     search: MISearch;
 }
+
