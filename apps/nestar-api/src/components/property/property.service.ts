@@ -129,6 +129,9 @@ export class PropertyService {
             .exec();
 
         if (!result.length) throw new InternalServerErrorException(Message.NO_DATA_FOUND);
+        console.log("result:", result);
+        console.log("result[0]:", result[0]);
+        console.log("result[1]:", result[1]);
 
         return result[0];
     }
