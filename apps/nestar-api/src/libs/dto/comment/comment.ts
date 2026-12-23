@@ -1,20 +1,45 @@
-import { Field, InputType } from '@nestjs/graphql';
-import { IsNotEmpty, IsOptional, Length } from 'class-validator';
-import { CommentStatus } from '../../enums/comment.enum';
+import { Field, Int, ObjectType } from '@nestjs/graphql';
 import { ObjectId } from 'mongoose';
+import { CommentGroup, CommentStatus } from '../../enums/comment.enum';
+import { Member, TotalCounter } from '../member/member';
 
-@InputType()
-export class CommentUpdate {
-	@IsNotEmpty()
+@ObjectType()
+export class Comment {
 	@Field(() => String)
 	_id: ObjectId;
 
-	@IsOptional()
-	@Field(() => CommentStatus, { nullable: true })
-	commentStatus?: CommentStatus;
+	@Field(() => CommentStatus)
+	commentStatus: CommentStatus;
 
-	@IsOptional()
-	@Length(1, 100)
-	@Field(() => String, { nullable: true })
-	commentContent?: string;
+	@Field(() => CommentGroup)
+	commentGroup: CommentGroup;
+
+	@Field(() => String)
+	commentContent: string;
+
+	@Field(() => String)
+	commentRefId: ObjectId;
+
+	@Field(() => String)
+	memberId: ObjectId;
+
+	@Field(() => Date)
+	createdAt: Date;
+
+	@Field(() => Date)
+	updatedAt: Date;
+
+	/** from aggregation **/
+
+	@Field(() => Member, { nullable: true })
+	memberData?: Member;
+}
+
+@ObjectType()
+export class Comments {
+	@Field(() => [Comment])
+	list: Comment[];
+
+	@Field(() => [TotalCounter], { nullable: true })
+	metaCounter: TotalCounter[];
 }
