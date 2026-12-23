@@ -24,6 +24,7 @@ export class BoardArticleInput {
 	@Field(() => String, { nullable: true })
 	articleImage?: string;
 
+
 	memberId?: ObjectId;
 }
 
