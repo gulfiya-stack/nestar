@@ -13,6 +13,7 @@ import { StatisticModifier, T } from '../../libs/types/common';
 import { LikeInput } from '../../libs/dto/like/like.input';
 import { LikeGroup } from '../../libs/enums/like.enum';
 import { LikeService } from '../like/like.service';
+import { Like } from '../../libs/dto/like/like';
 
 @Injectable()
 export class MemberService {
@@ -108,7 +109,11 @@ export class MemberService {
                 targetMember.memberViews++;
             }
         }
-        //meLiked
+
+
+        const likeInput: LikeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER };
+        targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
+
         //meFollowed
         return targetMember;
     }
