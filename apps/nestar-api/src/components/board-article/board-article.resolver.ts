@@ -67,6 +67,7 @@ export class BoardArticleResolver {
         @Args('input') input: AllBoardArticlesInquiry,
         @AuthMember('_id') memberId: ObjectId,
     ): Promise<BoardArticles> {
+
         console.log('Query: getAllBoardArticlesByAdmin');
         return await this.boardArticleService.getAllBoardArticlesByAdmin(input);
     }

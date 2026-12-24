@@ -83,6 +83,8 @@ export class PropertyResolver {
         @Args('input') input: AllPropertiesInquiry,
         @AuthMember('_id') memberId: ObjectId,
     ): Promise<Properties> {
+        console.log("TYPE OF MEMBERID, getAllProp Resolver: ", typeof memberId);
+        console.log("Constructor name: ", memberId.constructor.name);
         console.log('Query: getAllPropertiesByAdmin');
         return await this.propertyService.getAllPropertiesByAdmin(input);
     }
