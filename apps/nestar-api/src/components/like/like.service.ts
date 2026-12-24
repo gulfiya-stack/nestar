@@ -24,7 +24,7 @@ export class LikeService {
             }
 
             catch (err) {
-                console.log("Error, toggleLike Service model", err instanceof Error ? err.message : err);
+                console.log("Error, toggleLike Service", err instanceof Error ? err.message : err);
                 throw new BadRequestException(Message.CREATE_FAILED);
             }
         }

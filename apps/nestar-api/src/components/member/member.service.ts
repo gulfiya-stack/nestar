@@ -162,7 +162,6 @@ export class MemberService {
             likeGroup: LikeGroup.MEMBER
         };
 
-        // Likes TOGGLE via Like Modules
         const modifier: number = await this.likeService.toggleLike(input);
         const result = await this.memberStatsEditor(
             {
