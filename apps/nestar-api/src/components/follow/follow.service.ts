@@ -15,6 +15,7 @@ export class FollowService {
     ) { }
 
     public async subscribe(followerId: ObjectId, followingId: ObjectId): Promise<Follower> {
+        console.log("Reference: followerId === followingId", followerId === followingId);
         if (followerId.toString() === followingId.toString())
             throw new InternalServerErrorException(Message.SELF_SUBSCRIPTION_DENIED);
 

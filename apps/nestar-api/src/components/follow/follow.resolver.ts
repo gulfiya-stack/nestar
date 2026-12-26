@@ -28,7 +28,7 @@ export class FollowResolver {
     @Mutation(() => Follower)
     public async unsubscribe(
         @Args('input') input: string,
-        @AuthMember('_id') memberId
+        @AuthMember('_id') memberId: ObjectId
     ): Promise<Follower> {
         console.log("Mutation, unsubscribe");
         const followingId = shapeIntoMongoObjectId(input);
