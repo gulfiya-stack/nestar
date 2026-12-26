@@ -15,6 +15,7 @@ import { LikeGroup } from '../../libs/enums/like.enum';
 import { LikeService } from '../like/like.service';
 import { Like } from '../../libs/dto/like/like';
 import { Follower, Following, MeFollowed } from '../../libs/dto/follow/follow';
+import { lookupAuthMemberLiked } from '../../libs/config';
 
 @Injectable()
 export class MemberService {
@@ -113,7 +114,7 @@ export class MemberService {
             }
         }
 
-
+        //meLiked
         const likeInput: LikeInput = { memberId: memberId, likeRefId: targetId, likeGroup: LikeGroup.MEMBER };
         targetMember.meLiked = await this.likeService.checkLikeExistence(likeInput);
 
@@ -145,7 +146,8 @@ export class MemberService {
                     $facet: {
                         list: [
                             { $skip: (input.page - 1) * input.limit },
-                            { $limit: input.limit }
+                            { $limit: input.limit },
+                            lookupAuthMemberLiked(memberId),
                         ],
                         metaCounter: [{ $count: 'total' }],
                     },

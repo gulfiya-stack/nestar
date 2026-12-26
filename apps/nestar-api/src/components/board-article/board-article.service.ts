@@ -6,7 +6,7 @@ import { MemberService } from '../member/member.service';
 import { ViewService } from '../view/view.service';
 import { AllBoardArticlesInquiry, BoardArticleInput, BoardArticlesInquiry } from '../../libs/dto/board-article/board-article.input';
 import { Direction, Message } from '../../libs/enums/common.enum';
-import { lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
+import { lookupAuthMemberLiked, lookupMember, shapeIntoMongoObjectId } from '../../libs/config';
 import { StatisticModifier, T } from '../../libs/types/common';
 import { BoardArticleStatus } from '../../libs/enums/board-article.enum';
 import { ViewGroup } from '../../libs/enums/view.enum';
@@ -129,7 +129,8 @@ export class BoardArticleService {
                         { $skip: (input.page - 1) * input.limit },
                         { $limit: input.limit },
                         //meLiked,
-                        lookupMember,
+                        lookupAuthMemberLiked(memberId),
+                        lookupMember, //memberData of an author
                         { $unwind: '$memberData' }
                     ],
                     metaCounter: [{ $count: 'total' }]
