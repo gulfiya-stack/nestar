@@ -127,7 +127,14 @@ export const lookupAuthMemberFollowed = (input: LookupAuthMemberFollowed) => {
     }
 };
 
-
+export const lookupFavorite = {
+    $lookup: {
+        from: 'members',
+        localField: 'favoriteProperty.memberId',
+        foreignField: '_id',
+        as: 'favoriteProperty.memberData',
+    },
+};
 
 /** IMAGE CONFIGURATION **/
 import { v4 as uuidv4 } from 'uuid';
