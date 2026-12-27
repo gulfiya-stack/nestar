@@ -136,6 +136,15 @@ export const lookupFavorite = {
     },
 };
 
+export const lookupVisit = {
+    $lookup: {
+        from: 'members',
+        localField: 'visitedProperty.memberId',
+        foreignField: '_id',
+        as: 'visitedProperty.memberData',
+    },
+};
+
 /** IMAGE CONFIGURATION **/
 import { v4 as uuidv4 } from 'uuid';
 import * as path from 'path';
