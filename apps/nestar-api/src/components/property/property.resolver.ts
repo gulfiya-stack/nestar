@@ -15,7 +15,9 @@ import { AuthGuard } from '../auth/guards/auth.guard';
 
 @Resolver()
 export class PropertyResolver {
-    constructor(private readonly propertyService: PropertyService) { }
+    constructor(private readonly propertyService: PropertyService) {
+        console.log("Property service instance created");
+    }
 
     @Roles(MemberType.AGENT)
     @UseGuards(RolesGuard)

@@ -11,6 +11,7 @@ import { ProductResolver } from './product/product.resolver';
 import { ProductService } from './product/product.service';
 import { T } from './libs/types/common';
 import { error } from 'console';
+import { SocketModule } from './socket/socket.module';
 
 @Module({
   imports: [
@@ -30,7 +31,11 @@ import { error } from 'console';
         console.log("GraphQL Global Error: ", graphQLFormattedError);
         return graphQLFormattedError;
       },
-    }), ComponentsModule, DatabaseModule],
+    }),
+    ComponentsModule,
+    DatabaseModule,
+    SocketModule,
+  ],
   controllers: [AppController],
   providers: [AppService, AppResolver, ProductResolver, ProductService],
 })
